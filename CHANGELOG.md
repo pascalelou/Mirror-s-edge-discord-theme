@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.4.0 - Unreleased
+
+### Glass Motion
+
+- Added the **Glass Motion** CSS animation system with centralized `--me-motion-*` timing, geometry, and per-effect toggle variables (`--me-motion-enabled` master switch + 8 individual toggles).
+- **Fluid Server Rail**: smooth hover (`1.05`) and press (`0.95`) `scale` transitions, border/color transitions, and directional red pill entrance without shifting neighboring icons.
+- **Channel Marker**: animated vertical `scaleY()` deployment from top origin for selected server channels and DMs with smooth color/background transitions.
+- **Runner Trace**: directional left-to-right `scaleX()` reveal on the existing red chat header accent bar (360ms).
+- **Glass Reveal (menus)**: subtle 4px vertical fade reveal on context menus and dropdowns (`[role="menu"]`, `[role="listbox"]`) using individual `translate` to preserve Discord positioning; excludes user profiles and tooltips.
+- **Settings Reveal**: subtle panel entrance and capped 4-group stagger (32ms steps) for Discord settings modals, server settings, and BetterDiscord settings (`.bd-settings-group`).
+- **Dynamic Composer**: smooth 220ms `:focus-within` border, subtle red halo, and background transition on `[class*="chat_"] [class*="channelTextArea_"]`.
+- **Reaction Bounce**: subtle `1 -> 1.15 -> 1` micro-bounce scoped to active interaction (`:hover` / `:focus-within`) on selected reactions so existing reactions do not replay on channel load.
+- **Runner Signal**: single 700ms low-intensity red pulse on ephemeral unread indicators (`newMessagesBar_` and `isUnread_` divider badge); intentionally excludes historical `mentioned_` messages.
+- Added `@media (prefers-reduced-motion: reduce)` support that disables Glass Motion animations while keeping colors, markers, and focus rings intact.
+
 ## 2.3.0 - Unreleased
 
 - Moved settings subsection accents onto Discord's separate navigation track and removed the inset stripe from selected radio rows so neither overlaps text or controls.

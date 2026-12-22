@@ -75,3 +75,19 @@ Same client/build as the targeted recheck. Live checks used a **1098 × 1105 px*
 - Other historical pending rows (soundboard, inbox, notifications, Nitro/Shop and BetterDiscord settings) remain outstanding.
 
 The theme is **not yet fully release-validated**. The installed CSS was refreshed after the fixes; source/installed hash equality and `git diff --check` are the final local checks for this pass.
+
+## Glass Motion live pass - 2026-12-22
+
+Discord Web (Chrome DevTools live injection), Windows, theme 2.4.0 (`feature/glass-motion`). Verified computed transitions, keyframe names/durations, positioning safety, `--me-motion-enabled: 0` global kill-switch, and `prefers-reduced-motion: reduce` emulation.
+
+| Glass Motion effect | Result | Evidence and limitations |
+| --- | --- | --- |
+| 1. Fluid Server Rail | Verified | Inspected `[class*="guilds_"]` icon wrappers (`scale` 120ms, `border-radius`/`background-color` 220ms) and active pill (`me-motion-rail-pill` 220ms, `transform-origin: left center`). Does not override `blobContainer_` inline `transform`. |
+| 2. Channel Marker | Verified | Inspected selected and unselected DM items (`::before` `scaleY(1)` vs `scaleY(0)`, `transform-origin: top center`, 220ms). Server channel list uses the same `::before` rule; live server-channel switch recheck recommended in BetterDiscord. |
+| 3. Runner Trace | Verified | Inspected `[class*="chat_"] [class*="title_"]:has([class*="toolbar_"])::after` (`me-motion-runner-trace` 360ms, `transform-origin: 0px 2px`, angular `clip-path` preserved). **CSS-only limitation**: replays whenever the chat header mounts/recreates, not when Discord updates the header text in-place without remounting. |
+| 4. Glass Reveal (menus) | Verified | Opened live `[role="menu"]` (`me-motion-glass-reveal` 200ms, `transform: none`, positioning layer untouched). User profiles and tooltips remain excluded. |
+| 5. Settings Reveal | Partial | Opened live User Settings modal (`modalContent_` `me-motion-settings-reveal` 220ms, child 2 delay `32ms`, parent `modal_` inline `scale` preserved). BetterDiscord `.bd-settings-group` stagger requires a desktop BetterDiscord check. |
+| 6. Dynamic Composer | Verified | Focused and blurred live `[class*="chat_"] [class*="channelTextArea_"]`; verified 220ms `border-color`, `box-shadow`, and `background-color` transitions and subtle red focus halo without layout shift. |
+| 7. Reaction Bounce | Partial | Verified `[class*="reaction_"]` transitions and `:hover`/`:focus-within` scoping on `reactionMe_` so existing reactions do not replay on channel load. **CSS-only limitation**: pure CSS cannot distinguish a newly clicked reaction from hovering an already-selected reaction. |
+| 8. Runner Signal | Partial | Verified single-iteration `me-motion-runner-signal` (700ms) rules on `newMessagesBar_` and `isUnread_` divider badge. **CSS-only limitation**: historical `mentioned_` messages share the same class as new mentions, so `mentioned_` rows are intentionally excluded to avoid pulsing old messages. |
+| Global disable & `prefers-reduced-motion` | Verified | Tested both `--me-motion-enabled: 0` and Chrome DevTools `prefers-reduced-motion: reduce` emulation: `animationName` becomes `none`, transition durations resolve to `0s`, and selection markers/colors remain intact. |
