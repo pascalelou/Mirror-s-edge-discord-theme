@@ -786,13 +786,15 @@ label:has(input[role="switch"]:not(:checked)) [data-mana-component="switch"] {
   background-color: #cfd6d9 !important;
 }
 
-[role="switch"][aria-checked="true"],
-[role="switch"][aria-checked="true"] [class*="switchIndicator_"] {
+[role="switch"]:not(button)[aria-checked="true"],
+[role="switch"][aria-checked="true"] [class*="switchIndicator_"],
+[data-mana-component="switch"][aria-checked="true"] {
   background-color: var(--me-red) !important;
 }
 
-[role="switch"][aria-checked="false"],
-[role="switch"][aria-checked="false"] [class*="switchIndicator_"] {
+[role="switch"]:not(button)[aria-checked="false"],
+[role="switch"][aria-checked="false"] [class*="switchIndicator_"],
+[data-mana-component="switch"][aria-checked="false"] {
   background-color: #cfd6d9 !important;
 }
 
