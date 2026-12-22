@@ -12,8 +12,9 @@ A fan-made Mirror's Edge-inspired Discord theme built around the visual language
 - Runner-red navigation markers, selections and action accents
 - Light stone server rail with a red Mirror's Edge-inspired Home mark
 - Custom channel, DM, mention, unread, reaction, composer, menu, and focus states
-- Original embedded architectural / wayfinding SVG pattern
-- No external images, fonts, imports, animations, or network requests
+- Original embedded architectural SVG background
+- **Glass Motion**: 8 minimalist, GPU-friendly CSS animations with per-effect toggles and `prefers-reduced-motion` support
+- No external images, fonts, imports, or network requests
 - Theme variables grouped at the top for quick customization
 
 ## Installation
@@ -47,6 +48,32 @@ Edit these variables near the top of `MirrorsEdge.theme.css`:
 | `--me-muted` | `#59666f` | Muted text |
 | `--me-rail` | `rgba(247, 249, 249, .94)` | Server navigation rail |
 | `--me-tooltip` | `#fbfcfc` | Tooltip surface |
+
+### Glass Motion
+
+Glass Motion adds eight subtle, Mirror's Edge-inspired CSS animations (Fluid Server Rail, Channel Marker, Runner Trace, Glass Reveal for menus, Settings Reveal, Dynamic Composer, Reaction Bounce, and Runner Signal). All parameters are centralized under `--me-motion-*` variables near the bottom of `MirrorsEdge.theme.css`:
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `--me-motion-enabled` | `1` | Master switch (`0` disables all Glass Motion animations globally) |
+| `--me-motion-server-rail` | `1` | Fluid Server Rail hover/press scale and active pill animation |
+| `--me-motion-channel-marker` | `1` | Channel and DM red selection bar (`scaleY`) and color transitions |
+| `--me-motion-runner-trace` | `1` | Chat header red accent horizontal trace (`scaleX`) |
+| `--me-motion-glass-reveal` | `1` | Context menu and dropdown fade + 4px reveal (excludes profiles and tooltips) |
+| `--me-motion-settings-reveal` | `1` | Discord and BetterDiscord settings panel reveal with subtle stagger |
+| `--me-motion-dynamic-composer` | `1` | Smooth composer focus border, halo, and background transition |
+| `--me-motion-reaction-bounce` | `1` | Micro-bounce feedback when adding/interacting with reactions |
+| `--me-motion-runner-signal` | `1` | Single low-intensity red pulse on new message bars and unread dividers |
+| `--me-motion-fast` / `normal` / `slow` / `signal` | `120ms` / `220ms` / `360ms` / `700ms` | Animation durations |
+| `--me-motion-easing` | `cubic-bezier(0.16, 1, 0.3, 1)` | Primary architectural easing curve |
+
+To disable Glass Motion globally (for example in BetterDiscord Custom CSS), add:
+
+```css
+:root { --me-motion-enabled: 0; }
+```
+
+Glass Motion automatically disables motion when the system or client enables `prefers-reduced-motion: reduce`, while preserving all colors, selection markers, and keyboard focus indicators.
 
 ## Updating
 

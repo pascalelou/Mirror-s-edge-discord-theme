@@ -2,7 +2,7 @@
  * @name Mirror's Edge - City of Glass
  * @author Pascalelou
  * @description A fan-made Mirror's Edge-inspired theme: City of Glass, runner red and architectural wayfinding.
- * @version 2.3.0
+ * @version 2.4.0
  * @authorLink https://github.com/pascalelou
  * @website https://github.com/pascalelou/Mirror-s-edge-discord-theme
  * @source https://github.com/pascalelou/Mirror-s-edge-discord-theme/blob/main/MirrorsEdge.theme.css
@@ -13,7 +13,7 @@
   Independent fan theme. No official EA or DICE affiliation.
 
   Adjust these colors to tune the theme. No external images, fonts,
-  imports, animations, or network requests are used.
+  imports, or network requests are used.
 */
 :root {
   --me-red: #d00b2e;
@@ -1114,4 +1114,288 @@ button[class*="button_"][class*="secondary_"]:not([class*="critical-secondary_"]
 
 #app-mount ::-webkit-scrollbar-track {
   background: transparent;
+}
+
+/* ==========================================================================
+   GLASS MOTION — Minimalist architectural motion system
+   Set --me-motion-enabled: 0 to disable all Glass Motion effects globally,
+   or set any individual --me-motion-* toggle to 0 to disable that effect.
+   ========================================================================== */
+:root {
+  /* Master switch (1 = on, 0 = off) */
+  --me-motion-enabled: 1;
+
+  /* Individual effect toggles (1 = on, 0 = off) */
+  --me-motion-server-rail: 1;
+  --me-motion-channel-marker: 1;
+  --me-motion-runner-trace: 1;
+  --me-motion-glass-reveal: 1;
+  --me-motion-settings-reveal: 1;
+  --me-motion-dynamic-composer: 1;
+  --me-motion-reaction-bounce: 1;
+  --me-motion-runner-signal: 1;
+
+  /* Timing & geometry tokens */
+  --me-motion-fast: 120ms;
+  --me-motion-normal: 220ms;
+  --me-motion-slow: 360ms;
+  --me-motion-signal: 700ms;
+  --me-motion-easing: cubic-bezier(0.16, 1, 0.3, 1);
+  --me-motion-distance: 4px;
+  --me-motion-hover-scale: 1.05;
+  --me-motion-press-scale: 0.95;
+  --me-motion-reaction-scale: 1.15;
+}
+
+@keyframes me-motion-rail-pill {
+  from {
+    opacity: 0;
+    scale: 1 0.25;
+    translate: -3px 0;
+  }
+  to {
+    opacity: 1;
+    scale: 1 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes me-motion-runner-trace {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes me-motion-glass-reveal {
+  from {
+    opacity: 0;
+    translate: 0 calc(var(--me-motion-distance) * var(--me-motion-enabled) * var(--me-motion-glass-reveal));
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes me-motion-settings-reveal {
+  from {
+    opacity: 0;
+    translate: 0 calc(6px * var(--me-motion-enabled) * var(--me-motion-settings-reveal));
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes me-motion-reaction-bounce {
+  0% {
+    scale: 1;
+  }
+  45% {
+    scale: calc(1 + (var(--me-motion-reaction-scale) - 1) * var(--me-motion-enabled) * var(--me-motion-reaction-bounce));
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes me-motion-runner-signal {
+  0% {
+    box-shadow: 0 0 0 0 rgba(208, 11, 46, .36);
+  }
+  45% {
+    box-shadow: 0 0 0 6px rgba(208, 11, 46, .14);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgba(208, 11, 46, 0);
+  }
+}
+
+/* 1. Fluid Server Rail */
+[class*="guilds_"] [class*="listItem_"] [class*="wrapper_"]:not([class*="overlay_"]),
+[class*="guilds_"] [class*="circleIconButton_"] {
+  transition:
+    scale calc(var(--me-motion-fast) * var(--me-motion-enabled) * var(--me-motion-server-rail)) var(--me-motion-easing),
+    border-radius calc(var(--me-motion-normal) * var(--me-motion-enabled) * var(--me-motion-server-rail)) var(--me-motion-easing),
+    background-color calc(var(--me-motion-normal) * var(--me-motion-enabled) * var(--me-motion-server-rail)) var(--me-motion-easing),
+    border-color calc(var(--me-motion-normal) * var(--me-motion-enabled) * var(--me-motion-server-rail)) var(--me-motion-easing),
+    color calc(var(--me-motion-fast) * var(--me-motion-enabled) * var(--me-motion-server-rail)) var(--me-motion-easing);
+}
+
+[class*="guilds_"] [class*="wrapper_"] [class*="childWrapper_"] {
+  transition:
+    background-color calc(var(--me-motion-normal) * var(--me-motion-enabled) * var(--me-motion-server-rail)) var(--me-motion-easing),
+    color calc(var(--me-motion-fast) * var(--me-motion-enabled) * var(--me-motion-server-rail)) var(--me-motion-easing),
+    border-radius calc(var(--me-motion-normal) * var(--me-motion-enabled) * var(--me-motion-server-rail)) var(--me-motion-easing);
+}
+
+[class*="guilds_"] [class*="listItem_"] [class*="wrapper_"]:not([class*="overlay_"]):hover,
+[class*="guilds_"] [class*="circleIconButton_"]:hover {
+  scale: calc(1 + (var(--me-motion-hover-scale) - 1) * var(--me-motion-enabled) * var(--me-motion-server-rail));
+}
+
+[class*="guilds_"] [class*="listItem_"] [class*="wrapper_"]:not([class*="overlay_"]):active,
+[class*="guilds_"] [class*="circleIconButton_"]:active {
+  scale: calc(1 + (var(--me-motion-press-scale) - 1) * var(--me-motion-enabled) * var(--me-motion-server-rail));
+}
+
+[class*="guilds_"] [class*="overlay_"] [class*="item_"][class*="selected_"],
+[class*="guilds_"] [class*="listItem_"]:has([aria-selected="true"]) [class*="pill_"] span {
+  background: var(--me-red);
+  transform-origin: left center;
+  animation: me-motion-rail-pill calc(var(--me-motion-normal) * var(--me-motion-enabled) * var(--me-motion-server-rail)) var(--me-motion-easing) both;
+}
+
+/* 2. Channel Marker */
+[class*="sidebar_"]:has([class*="containerDefault_"]) [class*="link_"],
+[class*="privateChannels_"] [class*="interactive_"] {
+  position: relative;
+  transition:
+    background-color calc(var(--me-motion-normal) * var(--me-motion-enabled) * var(--me-motion-channel-marker)) var(--me-motion-easing),
+    color calc(var(--me-motion-normal) * var(--me-motion-enabled) * var(--me-motion-channel-marker)) var(--me-motion-easing);
+}
+
+[class*="sidebar_"]:has([class*="containerDefault_"]) [class*="link_"] [class*="name_"],
+[class*="sidebar_"]:has([class*="containerDefault_"]) [class*="link_"] [class*="icon_"],
+[class*="privateChannels_"] [class*="interactive_"] [class*="name_"] {
+  transition:
+    color calc(var(--me-motion-normal) * var(--me-motion-enabled) * var(--me-motion-channel-marker)) var(--me-motion-easing);
+}
+
+[class*="sidebar_"]:has([class*="containerDefault_"]) [class*="link_"]::before,
+[class*="privateChannels_"] [class*="interactive_"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--me-red);
+  pointer-events: none;
+  transform-origin: top center;
+  transform: scaleY(0);
+  opacity: 0;
+  transition:
+    transform calc(var(--me-motion-normal) * var(--me-motion-enabled) * var(--me-motion-channel-marker)) var(--me-motion-easing),
+    opacity calc(var(--me-motion-fast) * var(--me-motion-enabled) * var(--me-motion-channel-marker)) var(--me-motion-easing);
+}
+
+[class*="sidebar_"]:has([class*="containerDefault_"]) [class*="modeSelected_"] [class*="link_"],
+[class*="privateChannels_"] [class*="selected_"] {
+  box-shadow: none;
+}
+
+[class*="sidebar_"]:has([class*="containerDefault_"]) [class*="modeSelected_"] [class*="link_"]::before,
+[class*="privateChannels_"] [class*="selected_"]::before {
+  transform: scaleY(1);
+  opacity: 1;
+}
+
+/* 3. Runner Trace */
+[class*="chat_"] [class*="title_"]:has([class*="toolbar_"])::after {
+  transform-origin: left center;
+  animation: me-motion-runner-trace calc(var(--me-motion-slow) * var(--me-motion-enabled) * var(--me-motion-runner-trace)) var(--me-motion-easing) both;
+}
+
+/* 4. Glass Reveal: menus (excludes user profiles and tooltips) */
+[role="menu"],
+[role="listbox"] {
+  animation: me-motion-glass-reveal calc(200ms * var(--me-motion-enabled) * var(--me-motion-glass-reveal)) var(--me-motion-easing) both;
+}
+
+/* 5. Settings Reveal (Discord settings modal, server settings, and BetterDiscord settings) */
+[class*="modalContent_"]:has([class*="navScroller_"]),
+[class*="standardSidebarView_"] {
+  animation: me-motion-settings-reveal calc(var(--me-motion-normal) * var(--me-motion-enabled) * var(--me-motion-settings-reveal)) var(--me-motion-easing) both;
+}
+
+[class*="modalContent_"]:has([class*="navScroller_"]) [class*="contentBody_"] > :nth-child(-n+4),
+[class*="standardSidebarView_"] [class*="contentColumn_"] > div > :nth-child(-n+4),
+.bd-settings-group:nth-of-type(-n+4) {
+  animation: me-motion-settings-reveal calc(var(--me-motion-slow) * var(--me-motion-enabled) * var(--me-motion-settings-reveal)) var(--me-motion-easing) both;
+}
+
+[class*="modalContent_"]:has([class*="navScroller_"]) [class*="contentBody_"] > :nth-child(2),
+[class*="standardSidebarView_"] [class*="contentColumn_"] > div > :nth-child(2),
+.bd-settings-group:nth-of-type(2) {
+  animation-delay: calc(32ms * var(--me-motion-enabled) * var(--me-motion-settings-reveal));
+}
+
+[class*="modalContent_"]:has([class*="navScroller_"]) [class*="contentBody_"] > :nth-child(3),
+[class*="standardSidebarView_"] [class*="contentColumn_"] > div > :nth-child(3),
+.bd-settings-group:nth-of-type(3) {
+  animation-delay: calc(64ms * var(--me-motion-enabled) * var(--me-motion-settings-reveal));
+}
+
+[class*="modalContent_"]:has([class*="navScroller_"]) [class*="contentBody_"] > :nth-child(4),
+[class*="standardSidebarView_"] [class*="contentColumn_"] > div > :nth-child(4),
+.bd-settings-group:nth-of-type(4) {
+  animation-delay: calc(96ms * var(--me-motion-enabled) * var(--me-motion-settings-reveal));
+}
+
+/* 6. Dynamic Composer */
+[class*="chat_"] [class*="channelTextArea_"] {
+  transition:
+    border-color calc(var(--me-motion-normal) * var(--me-motion-enabled) * var(--me-motion-dynamic-composer)) var(--me-motion-easing),
+    box-shadow calc(var(--me-motion-normal) * var(--me-motion-enabled) * var(--me-motion-dynamic-composer)) var(--me-motion-easing),
+    background-color calc(var(--me-motion-normal) * var(--me-motion-enabled) * var(--me-motion-dynamic-composer)) var(--me-motion-easing);
+}
+
+[class*="chat_"] [class*="channelTextArea_"]:focus-within {
+  background: #fafbf9;
+  border-color: var(--me-red);
+  box-shadow: 0 0 0 2px rgba(208, 11, 46, .14), 0 4px 16px rgba(208, 11, 46, .06);
+}
+
+/* 7. Reaction Bounce (scoped to active interaction to avoid replaying on channel load) */
+[class*="reaction_"] {
+  transition:
+    background-color calc(var(--me-motion-normal) * var(--me-motion-enabled) * var(--me-motion-reaction-bounce)) var(--me-motion-easing),
+    border-color calc(var(--me-motion-normal) * var(--me-motion-enabled) * var(--me-motion-reaction-bounce)) var(--me-motion-easing),
+    color calc(var(--me-motion-normal) * var(--me-motion-enabled) * var(--me-motion-reaction-bounce)) var(--me-motion-easing),
+    scale calc(var(--me-motion-fast) * var(--me-motion-enabled) * var(--me-motion-reaction-bounce)) var(--me-motion-easing);
+}
+
+[class*="reaction_"]:active {
+  scale: calc(1 + (var(--me-motion-press-scale) - 1) * var(--me-motion-enabled) * var(--me-motion-reaction-bounce));
+}
+
+[class*="reaction_"][class*="reactionMe_"]:is(:hover, :focus-within) {
+  animation: me-motion-reaction-bounce calc(var(--me-motion-normal) * var(--me-motion-enabled) * var(--me-motion-reaction-bounce)) var(--me-motion-easing) 1;
+}
+
+/* 8. Runner Signal (scoped to ephemeral unread bars/dividers, single pulse) */
+[class*="newMessagesBar_"],
+[class*="divider_"][class*="isUnread_"] [class*="content_"] {
+  animation: me-motion-runner-signal calc(var(--me-motion-signal) * var(--me-motion-enabled) * var(--me-motion-runner-signal)) var(--me-motion-easing) 1;
+}
+
+/* Accessibility: respect OS/client reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --me-motion-enabled: 0;
+  }
+
+  [class*="guilds_"] [class*="overlay_"] [class*="item_"][class*="selected_"],
+  [class*="guilds_"] [class*="listItem_"]:has([aria-selected="true"]) [class*="pill_"] span,
+  [class*="chat_"] [class*="title_"]:has([class*="toolbar_"])::after,
+  [role="menu"],
+  [role="listbox"],
+  [class*="modalContent_"]:has([class*="navScroller_"]),
+  [class*="standardSidebarView_"],
+  [class*="modalContent_"]:has([class*="navScroller_"]) [class*="contentBody_"] > :nth-child(-n+4),
+  [class*="standardSidebarView_"] [class*="contentColumn_"] > div > :nth-child(-n+4),
+  .bd-settings-group:nth-of-type(-n+4),
+  [class*="reaction_"][class*="reactionMe_"]:is(:hover, :focus-within),
+  [class*="newMessagesBar_"],
+  [class*="divider_"][class*="isUnread_"] [class*="content_"] {
+    animation: none !important;
+  }
 }
